@@ -916,7 +916,12 @@ public class IndicesService extends AbstractLifecycleComponent
             mergeMetrics
         );
         pluginsService.forEach(p -> p.onIndexModule(indexModule));
-        return indexModule.newIndexMapperService(clusterService, parserConfig, mapperRegistry, scriptService);
+        final var mapperService = indexModule.newIndexMapperService(clusterService, parserConfig, mapperRegistry, scriptService);
+        final var existingIndexService = indexService(indexMetadata.getIndex());
+        if (existingIndexService != null) {
+            mapperService.setDocumentMapper(existingIndexService.mapperService().documentMapper());
+        }
+        return mapperService;
     }
 
     /**

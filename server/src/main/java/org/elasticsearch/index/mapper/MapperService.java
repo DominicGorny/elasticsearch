@@ -855,4 +855,8 @@ public class MapperService extends AbstractIndexComponent implements Closeable {
     public MapperMetrics getMapperMetrics() {
         return mapperMetrics;
     }
+
+    public void setDocumentMapper(DocumentMapper mapper) {
+        this.mapper = mapper;
+    }
 }
